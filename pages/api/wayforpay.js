@@ -20,3 +20,17 @@ export default async function handler(req, res) {
     body: JSON.stringify({
       client_id: orderId,
       events: [
+        {
+          name: "purchase",
+          params: {
+            value: amount,
+            currency: "UAH",
+            transaction_id: orderId
+          }
+        }
+      ]
+    })
+  });
+
+  return res.status(200).json({ ok: true });
+}
